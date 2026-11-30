@@ -153,7 +153,7 @@ export const catalogItems: CatalogItem[] = [
     priceText: '透明工时 · 检测后报价',
     priceNote: '支持上汽大通大拿 V1 及主流新能源商用/乘用车型',
     badge: '核心优势业务',
-    image: '/images/workshop-ev.svg',
+    image: '/images/workshop-ev-v2.svg',
     summary: '上汽大通中山顺骐核心专长领域。依托 1200 m² 现代化车间与专业高压绝缘检测设备，专攻新能源电池均衡维护、电机控制器故障排查及充电系统精修。',
     highlights: [
       '动力电池 SOH 健康度评估、压差均衡与液冷管路渗漏检测',
@@ -181,7 +181,7 @@ export const catalogItems: CatalogItem[] = [
     priceText: '明码标价 · 配件可溯源',
     priceNote: '支持个人车主与企业车队签约维保',
     badge: '原厂级标准',
-    image: '/images/workshop-ev.svg',
+    image: '/images/workshop-ev-v2.svg',
     summary: '针对新途 V80 及全系燃油汽车提供一站式常规保养、柴油机油三滤更换、DPF 颗粒捕捉器养护、正时系统周期检查及底盘制动整备。',
     highlights: [
       '严选合规机油与原厂规格滤清器，保护“上汽π” 2.0T 柴油机核心性能',

@@ -27,7 +27,7 @@ export const newsArticles: NewsArticle[] = [
     categoryLabel: '门店动态',
     title: '上汽大通中山顺骐乔迁新址：占地逾 1200 m²，全面升级新能源三电维保专区',
     date: '2025-12-13',
-    image: '/images/workshop-ev.svg',
+    image: '/images/workshop-ev-v2.svg',
     summary: '上汽大通中山顺骐汽车服务有限公司正式乔迁至中山西与小榄南收费站交界处（小榄快线与昌观路交叉口），办公接待与维修作业总面积突破 1200 m²。',
     featured: true,
     paragraphs: [
@@ -73,7 +73,7 @@ export const newsArticles: NewsArticle[] = [
     categoryLabel: '养车与三电百科',
     title: '广东高温多雨季：新能源纯电车“三电系统”必查 4 项安全要点',
     date: '2026-05-20',
-    image: '/images/workshop-ev.svg',
+    image: '/images/workshop-ev-v2.svg',
     summary: '纯电车虽免去了换机油，但电池包底盘托底排查、高压线束绝缘与液冷循环检测绝不能忽视。',
     featured: true,
     paragraphs: [
@@ -90,7 +90,7 @@ export const newsArticles: NewsArticle[] = [
     categoryLabel: '服务公告',
     title: '关于开通物流车队绿色维保通道与周末预约接待的服务说明',
     date: '2026-06-01',
-    image: '/images/workshop-ev.svg',
+    image: '/images/workshop-ev-v2.svg',
     summary: '面向中山西区、小榄、沙溪、古镇等周边企业车队，提供集中保养排期与快速故障检测绿色通道。',
     paragraphs: [
       '针对中山西区及周边镇街（小榄、沙溪、古镇、横栏等）使用上汽大通 V80、大拿 V1 及其他新能源商用车的物流企业与商户，上汽大通中山顺骐现已开通车队绿色接待通道。',
