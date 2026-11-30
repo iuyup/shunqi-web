@@ -1,0 +1,115 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageBanner from '@/components/PageBanner.astro';
+import { siteConfig } from '@/data/site';
+import { newsCategories, newsArticles } from '@/data/news';
+---
+
+<BaseLayout
+  title={`资讯动态 | ${siteConfig.name}`}
+  description="关注顺骐汽车服务中心门店动态、上汽大通新途V80与大拿V1车型解析、柴油与新能源三电养车百科。"
+>
+  <PageBanner
+    eyebrow="NEWS & TIPS"
+    title="资讯动态"
+    subtitle="门店新动态、主力车型导购、柴油与新能源三电实用养车知识一网打尽。"
+  />
+
+  <section id="page-content" class="py-16 lg:py-22 bg-white">
+    <div class="max-w-[1250px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- 分类 Tab（复刻原模板 4 分类切换） -->
+      <div class="flex flex-wrap items-center gap-2.5 pb-8 border-b border-slate-200" role="tablist">
+        {newsCategories.map((cat, idx) => (
+          <button
+            type="button"
+            role="tab"
+            data-news-filter={cat.id}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            class="news-tab px-5 py-2.5 rounded-full text-sm font-bold transition cursor-pointer bg-brand-blue-50 text-brand-blue-900 hover:bg-brand-blue-100 aria-selected:bg-brand-red-600 aria-selected:text-white aria-selected:hover:bg-brand-red-700 aria-selected:shadow-md aria-selected:shadow-brand-red-600/25"
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- 上半区：2x2 图文卡片网格 -->
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-7">
+        {newsArticles.slice(0, 4).map((post) => (
+          <a
+            href={`/news/${post.slug}`}
+            data-news-category={post.category}
+            class="news-item vehicle-card group rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col sm:flex-row"
+          >
+            <div class="sm:w-2/5 aspect-[16/10] sm:aspect-auto bg-slate-100 overflow-hidden shrink-0">
+              <img
+                src={post.image}
+                alt={post.title}
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+            </div>
+            <div class="p-5 sm:p-6 flex flex-col justify-between flex-1">
+              <div>
+                <div class="flex items-center gap-2.5 text-xs">
+                  <span class="px-2.5 py-0.5 rounded bg-brand-blue-100 text-brand-blue-900 font-bold">
+                    {post.categoryLabel}
+                  </span>
+                  <span class="text-ink-300">{post.date}</span>
+                </div>
+                <h2 class="mt-2.5 text-lg font-extrabold text-brand-blue-900 group-hover:text-brand-red-600 transition line-clamp-2">
+                  {post.title}
+                </h2>
+                <p class="mt-2 text-sm text-ink-500 line-clamp-2">{post.summary}</p>
+              </div>
+              <span class="mt-4 text-xs font-bold text-brand-blue-900 group-hover:text-brand-red-600">
+                阅读全文 →
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- 下半区：纯文字单行列表（复刻原模板下半区极简列表结构） -->
+      <div class="mt-10 divide-y divide-slate-200 border-t border-slate-200">
+        {newsArticles.slice(4).map((post) => (
+          <a
+            href={`/news/${post.slug}`}
+            data-news-category={post.category}
+            class="news-item py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group hover:bg-brand-blue-50/60 px-3 rounded-lg transition"
+          >
+            <div class="space-y-1 max-w-3xl">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-brand-red-50 text-brand-red-600">
+                  {post.categoryLabel}
+                </span>
+                <h3 class="text-base sm:text-lg font-bold text-brand-blue-900 group-hover:text-brand-red-600 transition">
+                  {post.title}
+                </h3>
+              </div>
+              <p class="text-sm text-ink-500">{post.summary}</p>
+            </div>
+            <span class="text-sm font-medium text-ink-300 shrink-0">{post.date}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.news-tab'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.news-item'));
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.newsFilter ?? 'all';
+      tabs.forEach((t) => {
+        t.setAttribute('aria-selected', String(t === tab));
+      });
+
+      items.forEach((item) => {
+        const match = target === 'all' || item.dataset.newsCategory === target;
+        item.classList.toggle('hidden', !match);
+      });
+    });
+  });
+</script>

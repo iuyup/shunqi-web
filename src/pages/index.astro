@@ -1,0 +1,565 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/data/site';
+import { catalogItems } from '@/data/vehicles';
+import { newsArticles } from '@/data/news';
+
+const heroSlides = [
+  {
+    eyebrow: 'SAIC MAXUS · 宽体轻客全能标杆',
+    title: '上汽大通 新途 V80',
+    subtitle: '上汽π 2.0T 柴油动力 · 至高 7.9 m³ 大空间 · 短/长轴多顶型灵活选配',
+    price: '官方指导价 11万级起',
+    image: '/images/hero-v80.jpg',
+    primaryHref: '/products/maxus-v80-city-cargo',
+    primaryText: '查看新途 V80',
+    secondaryHref: '/contact',
+    secondaryText: '到店看车咨询',
+  },
+  {
+    eyebrow: 'SAIC MAXUS · 纯电城配新旗舰',
+    title: '上汽大通 大拿 V1',
+    subtitle: '520mm 超低货台 · 宁德时代电池 · 2C 快充 20 分钟 · 轻松进 2 米地库',
+    price: '官方指导价 8.88 万起',
+    image: '/images/hero-dana-v1.jpg',
+    primaryHref: '/products/maxus-dana-v1-ev-cargo',
+    primaryText: '查看大拿 V1',
+    secondaryHref: '/products/service-ev-sandian',
+    secondaryText: '了解三电维保',
+  },
+];
+
+const featuredCatalog = [
+  catalogItems[0],
+  catalogItems[2],
+  catalogItems[4],
+];
+
+const homeNews = newsArticles.slice(0, 2);
+---
+
+<BaseLayout>
+  <!-- ==================== 区块 1：全屏 Hero 双车轮播 ==================== -->
+  <section class="relative pt-20 bg-brand-blue-950 text-white overflow-hidden">
+    <div id="hero-carousel" class="relative min-h-[600px] lg:min-h-[760px]">
+      {heroSlides.map((slide, idx) => (
+        <div
+          class:list={[
+            'hero-slide absolute inset-0 transition-opacity duration-700 ease-out',
+            idx === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none',
+          ]}
+          data-slide-index={idx}
+        >
+          <!-- 背景高清车图 -->
+          <img
+            src={slide.image}
+            alt={slide.title}
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <!-- 顺骐深蓝左侧可读性渐变 + 右侧微妙红蓝氛围 -->
+          <div class="absolute inset-0 bg-gradient-to-r from-brand-blue-950/95 via-brand-blue-900/75 to-brand-blue-950/25"></div>
+          <div
+            aria-hidden="true"
+            class="hidden lg:block absolute top-0 right-14 w-16 h-full bg-brand-red-600/80 -skew-x-[18deg] mix-blend-screen opacity-40"
+          ></div>
+
+          <!-- 文案安全区（为左右轮播切换箭头预留充足安全边距） -->
+          <div class="relative z-10 h-full max-w-[1440px] mx-auto px-5 sm:px-16 lg:px-24 flex items-center">
+            <div class="max-w-2xl py-20 lg:py-28">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-xs sm:text-sm font-bold tracking-wider text-red-300 mb-5">
+                <span class="w-2 h-2 rounded-full bg-brand-red-500 animate-pulse"></span>
+                {slide.eyebrow}
+              </div>
+
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white">
+                {slide.title}
+              </h1>
+
+              <p class="mt-5 text-base sm:text-lg text-blue-100/90 leading-relaxed max-w-xl">
+                {slide.subtitle}
+              </p>
+
+              <div class="mt-6 flex items-center gap-3">
+                <span class="inline-block w-1.5 h-7 bg-brand-red-600"></span>
+                <span class="text-xl sm:text-2xl font-extrabold text-white tracking-wide">
+                  {slide.price}
+                </span>
+              </div>
+
+              <div class="mt-9 flex flex-wrap items-center gap-4">
+                <a
+                  href={slide.primaryHref}
+                  class="btn-slant bg-brand-red-600 hover:bg-brand-red-700 text-white px-8 py-3.5 text-sm sm:text-base font-bold shadow-lg shadow-brand-red-600/35"
+                >
+                  {slide.primaryText}
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+                <a
+                  href={slide.secondaryHref}
+                  class="btn-slant bg-white/10 hover:bg-white text-white hover:text-brand-blue-900 border border-white/30 px-7 py-3.5 text-sm sm:text-base font-bold backdrop-blur-sm"
+                >
+                  {slide.secondaryText}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+
+      <!-- 左右切换箭头（复刻原模板轮播交互） -->
+      <button
+        id="hero-prev"
+        type="button"
+        aria-label="上一张车型"
+        class="hidden sm:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-brand-blue-950/60 hover:bg-brand-red-600 text-white border border-white/25 items-center justify-center backdrop-blur-sm transition"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button
+        id="hero-next"
+        type="button"
+        aria-label="下一张车型"
+        class="hidden sm:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-brand-blue-950/60 hover:bg-brand-red-600 text-white border border-white/25 items-center justify-center backdrop-blur-sm transition"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <!-- 底部轮播指示条 -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
+        {heroSlides.map((slide, idx) => (
+          <button
+            type="button"
+            class:list={[
+              'hero-dot h-2.5 rounded-full transition-all duration-300',
+              idx === 0 ? 'w-10 bg-brand-red-600' : 'w-3 bg-white/40 hover:bg-white/80',
+            ]}
+            data-dot-index={idx}
+            aria-label={`切换到 ${slide.title}`}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 区块 2：品牌传承与实力区（白底蓝字红标，对应原模板第二屏） ==================== -->
+  <section class="py-18 lg:py-24 bg-white">
+    <div class="max-w-[1250px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center reveal">
+        <div class="lg:col-span-6 relative">
+          <div class="rounded-2xl overflow-hidden shadow-2xl shadow-brand-blue-900/15 border border-slate-200">
+            <img
+              src="/images/workshop-ev.svg"
+              alt="顺骐汽车服务中心 1200㎡ 综合维保基地"
+              class="w-full h-auto block"
+            />
+          </div>
+          <!-- 浮动面积角标 -->
+          <div class="absolute -bottom-5 right-4 sm:right-6 bg-brand-blue-900 text-white px-6 py-4 rounded-xl shadow-xl border-l-4 border-brand-red-600">
+            <p class="text-xs uppercase tracking-widest text-blue-200">NEW FACILITY</p>
+            <p class="text-2xl font-black mt-0.5">占地逾 1200 m²</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 pt-4 lg:pt-0">
+          <div class="inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.2em] uppercase text-brand-red-600 mb-3">
+            <span class="w-6 h-0.5 bg-brand-red-600"></span>
+            SHUNQI AUTO SERVICE CENTER
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-black text-brand-blue-900 leading-tight">
+            {siteConfig.sloganLeft} · {siteConfig.sloganRight}
+          </h2>
+          <p class="mt-5 text-ink-500 leading-relaxed text-base">
+            <strong>{siteConfig.fullName}</strong> 由<strong>{siteConfig.associationTitle}、高级维修技师{siteConfig.founderName}</strong>领衔，现已乔迁至
+            <span class="text-brand-blue-900 font-semibold">{siteConfig.addressShort}</span>
+            （中山西与小榄南收费站交界处），占地面积逾 1200 m²。我们深耕上汽大通商用轻客销售与专业售后领域，主力经营
+            <span class="text-brand-blue-900 font-semibold">新途 V80</span> 与
+            <span class="text-brand-blue-900 font-semibold">大拿 V1</span>，同时具备成熟的新能源汽车维修、三电（电池/电机/电控）检修与综合汽车维保实力。
+          </p>
+
+          <!-- 三项硬核指标 -->
+          <div class="mt-8 grid grid-cols-3 gap-4 border-y border-slate-200 py-5">
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-brand-blue-900">1200<span class="text-brand-red-600 text-lg">+</span></p>
+              <p class="text-xs sm:text-sm text-ink-500 mt-1">平米新服务基地</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-brand-blue-900">油电<span class="text-brand-red-600 text-lg">双修</span></p>
+              <p class="text-xs sm:text-sm text-ink-500 mt-1">柴油精修+三电专席</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-brand-blue-900">V80<span class="text-brand-red-600 text-lg">/V1</span></p>
+              <p class="text-xs sm:text-sm text-ink-500 mt-1">上汽大通主力车型</p>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href="/products"
+              class="btn-slant bg-brand-blue-900 hover:bg-brand-red-600 text-white px-7 py-3 text-sm font-bold"
+            >
+              浏览车型与维保服务 →
+            </a>
+            <a
+              href="/about"
+              class="btn-slant bg-brand-blue-50 hover:bg-brand-blue-100 text-brand-blue-900 px-7 py-3 text-sm font-bold"
+            >
+              了解顺骐中心
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 区块 3：核心业务双栏区（对应原模板“关于我们 + 产品研发”双栏） ==================== -->
+  <section class="py-16 bg-brand-blue-50">
+    <div class="max-w-[1250px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 reveal">
+        <!-- 左栏：深蓝卡（整车销售） -->
+        <div class="shunqi-slash rounded-2xl bg-brand-blue-900 text-white p-8 sm:p-10 shadow-xl flex flex-col justify-between">
+          <div class="relative z-10 max-w-md">
+            <span class="inline-block text-xs font-bold tracking-widest uppercase px-3 py-1 rounded bg-white/15 text-red-300 mb-4">
+              VEHICLE SALES
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold">上汽大通整车销售</h3>
+            <p class="mt-4 text-blue-100/85 text-sm sm:text-base leading-relaxed">
+              主营<strong>新途 V80</strong> 宽体柴油轻客与<strong>大拿 V1</strong> 纯电城配轻客，涵盖短轴/长轴、低顶/高顶及货运/多座商旅布局，为个体商户与物流车队提供精准选型方案。
+            </p>
+          </div>
+          <div class="mt-8 relative z-10">
+            <a
+              href="/products"
+              class="btn-slant bg-white text-brand-blue-900 hover:bg-brand-red-600 hover:text-white px-6 py-2.5 text-sm font-bold"
+            >
+              查看主销车型 →
+            </a>
+          </div>
+        </div>
+
+        <!-- 右栏：纯白红边卡（新能源三电与综合维修） -->
+        <div class="rounded-2xl bg-white border-2 border-brand-blue-900/10 hover:border-brand-red-600/40 p-8 sm:p-10 shadow-lg flex flex-col justify-between transition">
+          <div class="max-w-md">
+            <span class="inline-block text-xs font-bold tracking-widest uppercase px-3 py-1 rounded bg-brand-red-50 text-brand-red-600 mb-4">
+              EV &amp; AUTO SERVICE
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-brand-blue-900">
+              新能源三电与综合汽车维修
+            </h3>
+            <p class="mt-4 text-ink-500 text-sm sm:text-base leading-relaxed">
+              专攻<strong>新能源汽车维修、动力电池/电机/电控三电深度检修</strong>，以及上汽大通柴油车常规保养、高压共轨精修与底盘整备，先检测后明码报价，拒绝盲目换件。
+            </p>
+          </div>
+          <div class="mt-8">
+            <a
+              href="/products/service-ev-sandian"
+              class="btn-slant bg-brand-red-600 hover:bg-brand-blue-900 text-white px-6 py-2.5 text-sm font-bold"
+            >
+              了解维修专长 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 区块 4：主力车型与服务精选 + 三栏视觉承诺区 ==================== -->
+  <section class="py-18 lg:py-24 bg-white">
+    <div class="max-w-[1250px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="text-xs font-extrabold tracking-[0.2em] uppercase text-brand-red-600">
+            FEATURED LINEUP
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black text-brand-blue-900 mt-2">
+            主销车型与核心维保
+          </h2>
+        </div>
+        <a
+          href="/products"
+          class="text-sm font-bold text-brand-blue-900 hover:text-brand-red-600 inline-flex items-center gap-1 transition"
+        >
+          查看全部 6 项车型与服务 →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+        {featuredCatalog.map((item) => (
+          <a
+            href={`/products/${item.slug}`}
+            class="vehicle-card group rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col"
+          >
+            <div
+              class:list={[
+                'relative aspect-[4/3] overflow-hidden',
+                item.image.endsWith('.svg') ? 'bg-brand-blue-950' : 'bg-slate-50',
+              ]}
+            >
+              <img
+                src={item.image}
+                alt={item.name}
+                class:list={[
+                  'w-full h-full group-hover:scale-105 transition duration-500',
+                  item.image.endsWith('.svg') ? 'object-contain' : 'object-cover',
+                ]}
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-brand-blue-900 text-white">
+                {item.badge}
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="text-lg font-extrabold text-brand-blue-900 group-hover:text-brand-red-600 transition">
+                {item.name}
+              </h3>
+              <p class="mt-2 text-sm text-ink-500 line-clamp-2 flex-1">{item.subtitle}</p>
+              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-base font-black text-brand-red-600">{item.priceText}</span>
+                <span class="text-xs font-bold text-brand-blue-900 group-hover:translate-x-1 transition">
+                  查看详情 →
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 三栏对称服务承诺展示区（对应原模板 #module323 深色三栏视觉节奏，改红蓝白高辨识版） -->
+  <section class="bg-brand-blue-900 text-white relative overflow-hidden">
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 bg-gradient-to-r from-brand-blue-950 via-brand-blue-900 to-brand-blue-950 opacity-90"
+    ></div>
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch relative z-10">
+      <div class="hidden lg:block lg:col-span-4 relative min-h-[380px] overflow-hidden">
+        <img
+          src="/images/hero-v80.jpg"
+          alt="新途 V80 实车视觉"
+          class="w-full h-full object-cover opacity-55 hover:scale-105 transition duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent to-brand-blue-900"></div>
+      </div>
+
+      <div class="lg:col-span-4 px-6 sm:px-10 py-16 text-center flex flex-col items-center justify-center reveal">
+        <span class="w-12 h-1 bg-brand-red-600 mb-5"></span>
+        <p class="text-xs font-bold tracking-[0.25em] uppercase text-red-300">ONE-STOP COMMITMENT</p>
+        <h2 class="text-2xl sm:text-3xl font-black mt-3 leading-snug">
+          下高速即达 · 买车修车一站托底
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-blue-100/85 leading-relaxed">
+          坐落中山西与小榄南收费站交界处（小榄快线与昌观路交叉口），交通便捷。无论单车保养还是物流车队维保，坚持<strong>原厂级诊断 · 透明报价 · 质检交车</strong>。
+        </p>
+        <a
+          href="/contact"
+          class="mt-8 btn-slant bg-brand-red-600 hover:bg-white hover:text-brand-blue-900 text-white px-8 py-3 text-sm font-bold shadow-lg"
+        >
+          查看位置与联系方式 →
+        </a>
+      </div>
+
+      <div class="hidden lg:block lg:col-span-4 relative min-h-[380px] overflow-hidden">
+        <img
+          src="/images/hero-dana-v1.jpg"
+          alt="大拿 V1 纯电轻客视觉"
+          class="w-full h-full object-cover opacity-55 hover:scale-105 transition duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-l from-transparent to-brand-blue-900"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 区块 5：门店动态与视频弹窗区（对应原模板 #module324） ==================== -->
+  <section class="py-18 lg:py-24 bg-brand-blue-50">
+    <div class="max-w-[1250px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
+        <!-- 左侧：精选资讯 2 条 -->
+        <div class="lg:col-span-6">
+          <span class="text-xs font-extrabold tracking-[0.2em] uppercase text-brand-red-600">
+            NEWS &amp; STORIES
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black text-brand-blue-900 mt-2">
+            最新动态与养车百科
+          </h2>
+
+          <div class="mt-7 space-y-4">
+            {homeNews.map((post) => (
+              <a
+                href={`/news/${post.slug}`}
+                class="block p-5 rounded-xl bg-white border border-slate-200 hover:border-brand-red-600/50 hover:shadow-md transition group"
+              >
+                <div class="flex items-center gap-3 text-xs">
+                  <span class="px-2.5 py-0.5 rounded bg-brand-blue-100 text-brand-blue-900 font-bold">
+                    {post.categoryLabel}
+                  </span>
+                  <span class="text-ink-300 font-medium">{post.date}</span>
+                </div>
+                <h3 class="mt-2.5 text-base sm:text-lg font-bold text-ink-900 group-hover:text-brand-red-600 transition">
+                  {post.title}
+                </h3>
+                <p class="mt-1.5 text-sm text-ink-500 line-clamp-2">{post.summary}</p>
+              </a>
+            ))}
+          </div>
+
+          <a
+            href="/news"
+            class="mt-7 btn-slant bg-brand-blue-900 hover:bg-brand-red-600 text-white px-7 py-3 text-sm font-bold"
+          >
+            浏览全部资讯 →
+          </a>
+        </div>
+
+        <!-- 右侧：点击弹出全屏视频播放器（复刻原模板圆形播放触发器） -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white group">
+            <img
+              src="/images/workshop-ev.svg"
+              alt="观看顺骐汽车服务中心宣传片"
+              class="w-full aspect-video object-cover group-hover:scale-105 transition duration-700"
+            />
+            <div class="absolute inset-0 bg-brand-blue-950/35 group-hover:bg-brand-blue-950/20 transition flex flex-col items-center justify-center p-6 text-center">
+              <button
+                id="open-video-modal"
+                type="button"
+                aria-label="播放顺骐汽车服务中心宣传视频"
+                class="w-20 h-20 rounded-full bg-brand-red-600 hover:bg-white text-white hover:text-brand-red-600 shadow-2xl shadow-brand-red-600/50 flex items-center justify-center transition-all duration-300 hover:scale-110 cursor-pointer"
+              >
+                <svg class="w-9 h-9 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
+              <span class="mt-4 px-4 py-1.5 rounded-full bg-brand-blue-950/80 text-white text-xs sm:text-sm font-bold tracking-wide backdrop-blur-sm">
+                点击观看：顺骐 1200 m² 服务基地实景视频
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 全屏视频播放器弹窗（复刻原模板遮罩层弹窗交互） -->
+  <div
+    id="video-modal"
+    class="fixed inset-0 z-[60] hidden items-center justify-center bg-brand-blue-950/90 backdrop-blur-md p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="顺骐宣传视频播放器"
+  >
+    <div class="relative w-full max-w-4xl rounded-2xl bg-brand-blue-900 border border-white/20 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/15 text-white">
+        <span class="text-sm font-bold tracking-wide">顺骐汽车服务中心 · 宣传视频</span>
+        <button
+          id="close-video-modal"
+          type="button"
+          aria-label="关闭视频弹窗"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red-600 text-white flex items-center justify-center transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="aspect-video bg-brand-blue-950 flex items-center justify-center">
+        {siteConfig.promoVideoUrl ? (
+          <video
+            id="shunqi-promo-video"
+            src={siteConfig.promoVideoUrl}
+            controls
+            class="w-full h-full object-contain"
+          />
+        ) : (
+          <div class="p-8 text-center max-w-lg">
+            <div class="w-16 h-16 mx-auto rounded-full bg-brand-red-600/20 border border-brand-red-500/50 text-brand-red-500 flex items-center justify-center mb-4">
+              <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white">门店宣传视频位（待上传）</h3>
+            <p class="mt-2 text-sm text-blue-200/80 leading-relaxed">
+              可将贵司视频号或实拍宣传片放入 <code class="px-1.5 py-0.5 rounded bg-white/10 text-white">public/videos/intro.mp4</code>，并在 <code class="px-1.5 py-0.5 rounded bg-white/10 text-white">src/data/site.ts</code> 填写 <code class="text-red-300">promoVideoUrl</code>，此处即可自动播放。
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // Hero 轮播控制
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('.hero-slide'));
+  const dots = Array.from(document.querySelectorAll<HTMLElement>('.hero-dot'));
+  let activeIdx = 0;
+  let timer: number | undefined;
+
+  const setSlide = (nextIdx: number) => {
+    activeIdx = (nextIdx + slides.length) % slides.length;
+    slides.forEach((el, idx) => {
+      const isCurrent = idx === activeIdx;
+      el.classList.toggle('opacity-100', isCurrent);
+      el.classList.toggle('z-10', isCurrent);
+      el.classList.toggle('opacity-0', !isCurrent);
+      el.classList.toggle('z-0', !isCurrent);
+      el.classList.toggle('pointer-events-none', !isCurrent);
+    });
+    dots.forEach((dot, idx) => {
+      const isCurrent = idx === activeIdx;
+      dot.classList.toggle('w-10', isCurrent);
+      dot.classList.toggle('bg-brand-red-600', isCurrent);
+      dot.classList.toggle('w-3', !isCurrent);
+      dot.classList.toggle('bg-white/40', !isCurrent);
+    });
+  };
+
+  const resetTimer = () => {
+    if (timer) window.clearInterval(timer);
+    timer = window.setInterval(() => setSlide(activeIdx + 1), 6500);
+  };
+
+  document.getElementById('hero-prev')?.addEventListener('click', () => {
+    setSlide(activeIdx - 1);
+    resetTimer();
+  });
+  document.getElementById('hero-next')?.addEventListener('click', () => {
+    setSlide(activeIdx + 1);
+    resetTimer();
+  });
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = Number(dot.dataset.dotIndex ?? 0);
+      setSlide(idx);
+      resetTimer();
+    });
+  });
+  resetTimer();
+
+  // 视频弹窗控制
+  const modal = document.getElementById('video-modal');
+  const openVideoBtn = document.getElementById('open-video-modal');
+  const closeVideoBtn = document.getElementById('close-video-modal');
+  const videoEl = document.getElementById('shunqi-promo-video') as HTMLVideoElement | null;
+
+  const closeModal = () => {
+    modal?.classList.add('hidden');
+    modal?.classList.remove('flex');
+    videoEl?.pause();
+  };
+
+  openVideoBtn?.addEventListener('click', () => {
+    modal?.classList.remove('hidden');
+    modal?.classList.add('flex');
+  });
+  closeVideoBtn?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>

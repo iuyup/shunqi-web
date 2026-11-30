@@ -1,0 +1,159 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageBanner from '@/components/PageBanner.astro';
+import { siteConfig } from '@/data/site';
+
+const amapUrl = `https://uri.amap.com/search?keyword=${encodeURIComponent(siteConfig.amapSearchQuery)}`;
+const baiduUrl = `https://api.map.baidu.com/geocoder?address=${encodeURIComponent(siteConfig.baiduMapSearchQuery)}&output=html&src=shunqi_web`;
+---
+
+<BaseLayout
+  title={`联系我们 | ${siteConfig.name}`}
+  description={`联系${siteConfig.fullName}：地址位于${siteConfig.addressDetail}，支持一键高德与百度地图导航到店看车与维修。`}
+>
+  <PageBanner
+    eyebrow="CONTACT US"
+    title="联系我们"
+    subtitle="欢迎莅临中山西与小榄南收费站交界处 1200 m² 服务基地看车、保养与三电检修。"
+  />
+
+  <section id="page-content" class="py-16 lg:py-22 bg-white">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <!-- 上半区：左真实地图定位卡片 + 右核心联络方式（替代原模板假地图插画） -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- 真实定位与一键导航卡 -->
+        <div class="lg:col-span-6 shunqi-slash rounded-2xl bg-brand-blue-900 text-white p-8 sm:p-10 shadow-xl flex flex-col justify-between">
+          <div class="relative z-10">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-red-300 uppercase tracking-widest">
+              <span class="w-2 h-2 rounded-full bg-brand-red-500"></span>
+              NAVIGATION
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-4">
+              {siteConfig.addressShort}
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-blue-100/85 leading-relaxed">
+              {siteConfig.addressDetail}
+            </p>
+
+            <div class="mt-6 rounded-xl bg-brand-blue-950/60 border border-white/15 p-5 space-y-2 text-sm text-blue-100/90">
+              <p class="font-bold text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-brand-red-500"></span>
+                到店交通提示
+              </p>
+              <p>地处中山西与小榄南收费站交界处，下高速即达；场地占地逾 1200 m²，大尺寸长轴高顶轻客亦可轻松调头停放。</p>
+            </div>
+          </div>
+
+          <div class="mt-8 relative z-10 flex flex-wrap gap-3">
+            <a
+              href={amapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-slant bg-brand-red-600 hover:bg-white hover:text-brand-blue-900 text-white px-6 py-3 text-sm font-bold shadow-lg"
+            >
+              高德地图一键导航 →
+            </a>
+            <a
+              href={baiduUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-slant bg-white/10 hover:bg-white hover:text-brand-blue-900 text-white border border-white/30 px-6 py-3 text-sm font-bold"
+            >
+              百度地图导航
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 项联系信息卡（已填入官方名片全部真实联系方式） -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="rounded-2xl bg-brand-blue-50 border border-slate-200 p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-red-600">MOBILE HOTLINE</span>
+              <h3 class="text-lg font-extrabold text-brand-blue-900 mt-1">移动咨询专线</h3>
+              <p class="text-xs text-ink-500 mt-0.5">{siteConfig.founderName} · {siteConfig.founderTitles.join(' / ')}</p>
+            </div>
+            <div class="mt-4 space-y-1.5">
+              <a href={`tel:${siteConfig.salesPhoneHref}`} class="block text-xl font-black text-brand-blue-900 hover:text-brand-red-600 transition">
+                {siteConfig.salesPhone}
+              </a>
+              <a href={`tel:${siteConfig.secondaryPhoneHref}`} class="block text-lg font-extrabold text-brand-blue-800 hover:text-brand-red-600 transition">
+                {siteConfig.secondaryPhone}
+              </a>
+              <p class="text-xs text-ink-500 pt-1">新途 V80 / 大拿 V1 购车与维保直联</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-brand-blue-50 border border-slate-200 p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-red-600">SERVICE DESK</span>
+              <h3 class="text-lg font-extrabold text-brand-blue-900 mt-1">服务中心座机</h3>
+              <p class="text-xs text-brand-red-600 font-semibold mt-0.5">{siteConfig.associationTitle}</p>
+            </div>
+            <div class="mt-4">
+              <a href={`tel:${siteConfig.servicePhoneHref}`} class="text-2xl font-black text-brand-blue-900 hover:text-brand-red-600 transition">
+                {siteConfig.servicePhone}
+              </a>
+              <p class="text-xs text-ink-500 mt-1.5">新能源三电维修 · 常规保养 · 车队接待</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-brand-blue-50 border border-slate-200 p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-blue-700">EMAIL &amp; HOURS</span>
+              <h3 class="text-lg font-extrabold text-brand-blue-900 mt-1">电子邮箱与营业时间</h3>
+            </div>
+            <div class="mt-4 space-y-2">
+              <a href={`mailto:${siteConfig.email}`} class="block text-base font-extrabold text-brand-blue-900 hover:text-brand-red-600 break-all transition">
+                {siteConfig.email}
+              </a>
+              <p class="text-xs text-ink-500">
+                营业时间：{siteConfig.businessHours || '待补充（可提前致电确认）'}
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-brand-blue-50 border border-slate-200 p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-blue-700">WECHAT SERVICE</span>
+              <h3 class="text-lg font-extrabold text-brand-blue-900 mt-1">微信客服 / 二维码</h3>
+            </div>
+            <div class="mt-4">
+              {siteConfig.wechatQrImage ? (
+                <img
+                  src={siteConfig.wechatQrImage}
+                  alt="顺骐汽车服务中心微信客服二维码"
+                  class="w-28 h-28 rounded-lg border border-slate-200 bg-white p-1"
+                />
+              ) : (
+                <div class="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-3 text-xs text-ink-500">
+                  {siteConfig.wechatId ? `微信号：${siteConfig.wechatId}` : '二维码位（待补充，可先直接拨打上方手机号加微信）'}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下半区：一期纯展示说明 & 二期升级预告卡片 -->
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="inline-block px-2.5 py-0.5 rounded bg-brand-blue-900 text-white text-xs font-bold mb-2">
+            服务接待说明
+          </span>
+          <h3 class="text-xl font-extrabold text-brand-blue-900">
+            个人车主与企业车队均可直接导航到店
+          </h3>
+          <p class="mt-2 text-sm text-ink-500 leading-relaxed">
+            本官网当前为快速静态展示版，零加载延迟；如需批量车队保养排期、新途 V80 / 大拿 V1 现场试乘体验或三电深度诊断，建议提前致电或添加微信沟通。（后续二期将按计划上线在线工位预约与维修进度查询功能）
+          </p>
+        </div>
+        <a
+          href="/products"
+          class="btn-slant bg-brand-blue-900 hover:bg-brand-red-600 text-white px-7 py-3 text-sm font-bold shrink-0"
+        >
+          先看车型与维保项目 →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

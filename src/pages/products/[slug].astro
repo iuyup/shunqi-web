@@ -1,0 +1,219 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/data/site';
+import { catalogItems, type CatalogItem } from '@/data/vehicles';
+
+export function getStaticPaths() {
+  return catalogItems.map((item, index) => ({
+    params: { slug: item.slug },
+    props: {
+      item,
+      nextItem: catalogItems[(index + 1) % catalogItems.length],
+    },
+  }));
+}
+
+interface Props {
+  item: CatalogItem;
+  nextItem: CatalogItem;
+}
+
+const { item, nextItem } = Astro.props;
+const phoneHref = siteConfig.salesPhoneHref || siteConfig.servicePhoneHref;
+const phoneLabel = siteConfig.salesPhone || siteConfig.servicePhone;
+const amapUrl = `https://uri.amap.com/search?keyword=${encodeURIComponent(siteConfig.amapSearchQuery)}`;
+---
+
+<BaseLayout
+  title={`${item.name} | ${siteConfig.name}`}
+  description={`${item.name} — ${item.subtitle}。${item.summary}`}
+>
+  <div class="pt-28 pb-20 bg-white">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- 面包屑导航 -->
+      <nav class="text-xs sm:text-sm text-ink-500 flex items-center gap-2 mb-8">
+        <a href="/" class="hover:text-brand-blue-900">首页</a>
+        <span>/</span>
+        <a href="/products" class="hover:text-brand-blue-900">车型与服务</a>
+        <span>/</span>
+        <span class="text-brand-blue-900 font-semibold">{item.name}</span>
+      </nav>
+
+      <!-- 上半区：左大图（可点击放大灯箱）+ 右核心信息（复刻原模板 /sys-pd/3.html） -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-6 space-y-4">
+          <button
+            id="open-lightbox"
+            type="button"
+            class:list={[
+              'group relative w-full rounded-2xl overflow-hidden border border-slate-200 shadow-lg cursor-zoom-in block',
+              item.image.endsWith('.svg') ? 'bg-brand-blue-950' : 'bg-slate-50',
+            ]}
+            aria-label="点击查看大图"
+          >
+            <img
+              src={item.image}
+              alt={item.name}
+              class:list={[
+                'w-full aspect-[4/3] group-hover:scale-105 transition duration-500',
+                item.image.endsWith('.svg') ? 'object-contain' : 'object-cover',
+              ]}
+            />
+            <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-brand-blue-950/75 text-white text-xs font-semibold backdrop-blur-sm">
+              点击查看大图
+            </span>
+          </button>
+
+          <div class="flex items-center justify-between text-sm bg-brand-blue-50 rounded-xl px-4 py-3 border border-brand-blue-100">
+            <a href="/products" class="font-semibold text-brand-blue-900 hover:text-brand-red-600">
+              ← 返回车型与服务列表
+            </a>
+            <a href={`/products/${nextItem.slug}`} class="font-semibold text-brand-blue-900 hover:text-brand-red-600">
+              下一个：{nextItem.name.slice(0, 12)}… →
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-brand-blue-900 text-white text-xs font-bold">
+              {item.categoryLabel}
+            </span>
+            <span class="px-3 py-1 rounded-full bg-brand-red-50 text-brand-red-600 text-xs font-bold">
+              {item.badge}
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl font-black text-brand-blue-900 leading-tight">
+            {item.name}
+          </h1>
+          <p class="text-base text-ink-500">{item.subtitle}</p>
+
+          <!-- 价格展示块 -->
+          <div class="rounded-xl bg-brand-blue-50 border-l-4 border-brand-red-600 p-5">
+            <p class="text-xs font-bold text-ink-500 uppercase tracking-wider">参考信息</p>
+            <p class="text-2xl sm:text-3xl font-black text-brand-red-600 mt-1">{item.priceText}</p>
+            <p class="text-xs text-ink-500 mt-1.5">{item.priceNote}</p>
+          </div>
+
+          <p class="text-sm sm:text-base text-ink-700 leading-relaxed">
+            {item.summary}
+          </p>
+
+          <ul class="space-y-2.5 pt-1">
+            {item.highlights.map((hl) => (
+              <li class="flex items-start gap-2.5 text-sm text-ink-700">
+                <span class="w-5 h-5 rounded-full bg-brand-red-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  ✓
+                </span>
+                <span>{hl}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="pt-4 flex flex-wrap gap-3">
+            <a
+              href={`tel:${phoneHref}`}
+              class="btn-slant bg-brand-red-600 hover:bg-brand-red-700 text-white px-7 py-3.5 text-sm font-bold shadow-lg"
+            >
+              立即致电咨询 ({phoneLabel})
+            </a>
+            <a
+              href={amapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-slant bg-brand-blue-900 hover:bg-brand-blue-800 text-white px-7 py-3.5 text-sm font-bold"
+            >
+              高德导航到店看车/检测
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下半区：参数表与详细介绍 -->
+      <div class="mt-16 pt-12 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-7">
+          <h2 class="text-xl font-black text-brand-blue-900 flex items-center gap-2 mb-5">
+            <span class="w-1.5 h-6 bg-brand-red-600 inline-block"></span>
+            核心规格与服务参数
+          </h2>
+          <div class="rounded-2xl border border-slate-200 overflow-hidden">
+            <dl class="divide-y divide-slate-200">
+              {item.specs.map((spec, idx) => (
+                <div
+                  class:list={[
+                    'grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-4 text-sm',
+                    idx % 2 === 0 ? 'bg-brand-blue-50/50' : 'bg-white',
+                  ]}
+                >
+                  <dt class="font-bold text-brand-blue-900">{spec.label}</dt>
+                  <dd class="sm:col-span-2 text-ink-700">{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <h2 class="text-xl font-black text-brand-blue-900 flex items-center gap-2 mb-5">
+            <span class="w-1.5 h-6 bg-brand-red-600 inline-block"></span>
+            顺骐实务说明
+          </h2>
+          <div class="rounded-2xl bg-brand-blue-900 text-white p-6 sm:p-7 space-y-4">
+            {item.details.map((p) => (
+              <p class="text-sm text-blue-100/90 leading-relaxed">{p}</p>
+            ))}
+            <div class="pt-4 border-t border-white/15 text-xs text-blue-200/80">
+              门店位置：{siteConfig.addressDetail}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 点击查看大图灯箱 -->
+  <div
+    id="image-lightbox"
+    class="fixed inset-0 z-[60] hidden items-center justify-center bg-brand-blue-950/92 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <button
+      id="close-lightbox"
+      type="button"
+      aria-label="关闭大图预览"
+      class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-brand-red-600 text-white text-lg font-bold flex items-center justify-center cursor-pointer transition"
+    >
+      ✕
+    </button>
+    <img
+      src={item.image}
+      alt={item.name}
+      class="max-w-full max-h-[86vh] rounded-xl shadow-2xl object-contain"
+    />
+  </div>
+</BaseLayout>
+
+<script>
+  const lightbox = document.getElementById('image-lightbox');
+  const openBtn = document.getElementById('open-lightbox');
+  const closeBtn = document.getElementById('close-lightbox');
+
+  const closeBox = () => {
+    lightbox?.classList.add('hidden');
+    lightbox?.classList.remove('flex');
+  };
+
+  openBtn?.addEventListener('click', () => {
+    lightbox?.classList.remove('hidden');
+    lightbox?.classList.add('flex');
+  });
+  closeBtn?.addEventListener('click', closeBox);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeBox();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeBox();
+  });
+</script>

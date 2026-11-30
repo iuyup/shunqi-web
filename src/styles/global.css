@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue-950: #06123a;
+  --color-brand-blue-900: #0b2169;
+  --color-brand-blue-800: #112f8f;
+  --color-brand-blue-700: #1d4ed8;
+  --color-brand-blue-100: #e8eefc;
+  --color-brand-blue-50: #f4f7fc;
+
+  --color-brand-red-700: #b91c1c;
+  --color-brand-red-600: #dc2626;
+  --color-brand-red-500: #ef4444;
+  --color-brand-red-50: #fef2f2;
+
+  --color-ink-900: #0b1530;
+  --color-ink-700: #2b3957;
+  --color-ink-500: #5a6885;
+  --color-ink-300: #9aa7bf;
+
+  --font-display: "Alibaba PuHuiTi 3.0", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-sans: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    background-color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* 顺骐招牌标志性红蓝斜切动感切角按钮 */
+.btn-slant {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-slant:hover {
+  transform: translateY(-2px);
+}
+
+/* 招牌斜切红条纹理（提取自顺骐实景招牌） */
+.shunqi-slash {
+  position: relative;
+  overflow: hidden;
+}
+
+.shunqi-slash::after {
+  content: "";
+  position: absolute;
+  top: -15%;
+  right: 9%;
+  width: 44px;
+  height: 140%;
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 60%, #b91c1c 100%);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+/* 滚动渐入动效（对标原模板 animate_running，且无 JS 阻塞） */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 纯白底车型卡片悬浮质感 */
+.vehicle-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.vehicle-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -15px rgba(11, 33, 105, 0.16);
+}

@@ -1,0 +1,52 @@
+---
+interface Props {
+  compact?: boolean;
+  showSlogan?: boolean;
+  theme?: 'dark' | 'light';
+}
+
+const { compact = false, showSlogan = false, theme = 'dark' } = Astro.props;
+const textPrimary = theme === 'dark' ? 'text-white' : 'text-brand-blue-900';
+const textSub = theme === 'dark' ? 'text-blue-200/85' : 'text-ink-500';
+---
+
+<div class="inline-flex items-center gap-3 select-none">
+  <!-- 顺骐官方原版矢量徽标（无损提取自原始 CDR 文件） -->
+  <div
+    class:list={[
+      'shrink-0 rounded-xl flex items-center justify-center overflow-hidden p-1.5',
+      compact ? 'w-14 h-11' : 'w-18 h-14',
+      theme === 'dark'
+        ? 'bg-white/95 shadow-lg shadow-black/25 ring-1 ring-white/25'
+        : 'bg-white shadow-sm ring-1 ring-slate-200',
+    ]}
+  >
+    <img
+      src="/images/shunqi-logo.svg"
+      alt="顺骐汽车服务中心官方徽标"
+      class="w-full h-full object-contain"
+    />
+  </div>
+
+  <div class="leading-tight">
+    <div class="flex items-center gap-2">
+      <span
+        class:list={[
+          'font-extrabold tracking-wide',
+          compact ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl',
+          textPrimary,
+        ]}
+      >
+        顺骐汽车服务中心
+      </span>
+    </div>
+    <p class:list={['text-[11px] sm:text-xs font-medium tracking-wider uppercase mt-0.5', textSub]}>
+      Shunqi Auto Service Center
+    </p>
+    {showSlogan && (
+      <p class="text-xs text-red-300 font-medium tracking-widest mt-1">
+        诚信铸就品质 · 质量赢得市场
+      </p>
+    )}
+  </div>
+</div>
