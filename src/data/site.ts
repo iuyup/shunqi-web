@@ -1,12 +1,12 @@
 /**
- * 顺骐汽车服务中心 — 全站统一配置文件
+ * 上汽大通中山顺骐 — 全站统一配置文件
  */
 export const siteConfig = {
   // === 已核实基础品牌信息 ===
-  name: '顺骐汽车服务中心',
-  brand4AName: '顺骐汽车4A服务中心',
-  fullName: '中山市西区顺骐汽车服务中心',
-  englishName: 'Shunqi Auto Service Center',
+  name: '上汽大通中山顺骐',
+  brand4AName: '上汽大通中山顺骐',
+  fullName: '上汽大通中山顺骐汽车服务有限公司',
+  englishName: 'SAIC MAXUS · Zhongshan Shunqi',
   sloganLeft: '诚信铸就品质',
   sloganRight: '质量赢得市场',
   sloganFull: '诚信铸就品质 · 质量赢得市场',
@@ -23,14 +23,14 @@ export const siteConfig = {
   city: '广东省中山市',
   addressShort: '中山市 · 小榄快线与昌观路交叉口',
   addressDetail: '广东省中山市小榄快线与昌观路交叉口（中山西与小榄南收费站交界处）',
-  amapSearchQuery: '中山市小榄快线与昌观路交叉口顺骐汽车服务中心',
-  baiduMapSearchQuery: '中山市西区顺骐汽车服务中心',
+  amapSearchQuery: '中山市小榄快线与昌观路交叉口上汽大通中山顺骐',
+  baiduMapSearchQuery: '中山市小榄快线与昌观路交叉口顺骐汽车',
 
-  // === 已核实官方联系方式（全站一键拨号与邮件直达） ===
-  salesPhone: '138 2272 1327',
-  salesPhoneHref: '13822721327',
-  secondaryPhone: '133 2698 6336',
-  secondaryPhoneHref: '13326986336',
+  // === 已核实官方联系方式（133 为主宣传热线，保留 138 备用热线） ===
+  salesPhone: '133 2698 6336',
+  salesPhoneHref: '13326986336',
+  secondaryPhone: '138 2272 1327',
+  secondaryPhoneHref: '13822721327',
   servicePhone: '0760-85229123',
   servicePhoneHref: '076085229123',
   email: 'zssq4a@163.com',
