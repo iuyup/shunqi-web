@@ -6,34 +6,52 @@ import { newsArticles } from '@/data/news';
 
 const heroSlides = [
   {
-    eyebrow: 'SAIC MAXUS · 宽体轻客全能标杆',
-    title: '上汽大通 新途 V80',
-    subtitle: '上汽π 2.0T 柴油动力 · 至高 7.9 m³ 大空间 · 短/长轴多顶型灵活选配',
-    price: '官方指导价 11万级起',
-    image: '/images/hero-v80.jpg',
-    primaryHref: '/products/maxus-v80-city-cargo',
-    primaryText: '查看新途 V80',
+    eyebrow: '2026年12月官方主题礼遇 · 全系现车热销',
+    title: '感恩同行 一路大通',
+    subtitle: '大拿 6.38万起（含国补）· 新途至高综合优惠 5.6万 · 领胜 V100 一口价 10.68万起 · MPV 至高优惠 3万 · 皮卡 7天免费试用',
+    price: '全系五大车系 · 礼遇详询门店',
+    image: '/images/campaign-kv-12.jpg',
+    primaryHref: '/products',
+    primaryText: '查看全系车型政策',
     secondaryHref: '/contact',
-    secondaryText: '到店看车咨询',
+    secondaryText: '到店看车 / 加微信',
   },
   {
-    eyebrow: 'SAIC MAXUS · 纯电城配新旗舰',
-    title: '上汽大通 大拿 V1',
-    subtitle: '520mm 超低货台 · 宁德时代电池 · 2C 快充 20 分钟 · 轻松进 2 米地库',
-    price: '官方指导价 8.88 万起',
+    eyebrow: 'SAIC MAXUS · 国民宽体轻客全能标杆',
+    title: '新途 V80 / V90',
+    subtitle: 'V80 超值版一口价 8.68万起 · PRO 9AT 综合优惠后 11.18万起 · V90 12.4方大空间至高综合优惠 5.6万',
+    price: '限时叠加动力总成终身质保',
+    image: '/images/hero-v80.jpg',
+    primaryHref: '/products/maxus-v80-pro',
+    primaryText: '查看新途轻客',
+    secondaryHref: '/products/maxus-v90-leyun',
+    secondaryText: '了解新途 V90',
+  },
+  {
+    eyebrow: 'SAIC MAXUS · 27款大拿新能源系列',
+    title: '27款 大拿 V1 / 超级增程',
+    subtitle: '大拿 V1 国家报废更新补贴后 6.38万起 · 大拿超级增程 1260km 综合续航 · 全系宁德时代电池',
+    price: '520mm 超低货台 · 轻松进地库',
     image: '/images/hero-dana-v1.jpg',
-    primaryHref: '/products/maxus-dana-v1-ev-cargo',
-    primaryText: '查看大拿 V1',
-    secondaryHref: '/products/service-ev-sandian',
-    secondaryText: '了解三电维保',
+    primaryHref: '/products/maxus-dana-v1-ev',
+    primaryText: '查看 27款 大拿',
+    secondaryHref: '/products/maxus-dana-erev',
+    secondaryText: '了解超级增程',
   },
 ];
 
-const featuredCatalog = [
-  catalogItems[0],
-  catalogItems[2],
-  catalogItems[4],
+// 首页精选展示：覆盖 5 大热销车系 + 核心新能源三电维保（共 6 项）
+const featuredSlugs = [
+  'maxus-dana-v1-ev',
+  'maxus-v80-pro',
+  'naveco-lingsheng-v100',
+  'maxus-dajia-9',
+  'maxus-xingji-x',
+  'service-ev-sandian',
 ];
+const featuredCatalog = featuredSlugs
+  .map((slug) => catalogItems.find((item) => item.slug === slug))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
 const homeNews = newsArticles.slice(0, 2);
 ---
@@ -152,17 +170,17 @@ const homeNews = newsArticles.slice(0, 2);
     <div class="max-w-[1250px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center reveal">
         <div class="lg:col-span-6 relative">
-          <div class="rounded-2xl overflow-hidden shadow-2xl shadow-brand-blue-900/15 border border-slate-200">
+          <div class="rounded-2xl overflow-hidden shadow-2xl shadow-brand-blue-900/15 border border-slate-200 aspect-[4/3] bg-slate-100">
             <img
-              src="/images/workshop-ev-v2.svg"
-              alt="上汽大通中山顺骐 1200㎡ 综合维保基地"
-              class="w-full h-auto block"
+              src={siteConfig.storefrontImage}
+              alt="上汽大通中山顺骐实景门店展厅"
+              class="w-full h-full object-cover block"
             />
           </div>
           <!-- 浮动面积角标 -->
           <div class="absolute -bottom-5 right-4 sm:right-6 bg-brand-blue-900 text-white px-6 py-4 rounded-xl shadow-xl border-l-4 border-brand-red-600">
-            <p class="text-xs uppercase tracking-widest text-blue-200">NEW FACILITY</p>
-            <p class="text-2xl font-black mt-0.5">占地逾 1200 m²</p>
+            <p class="text-xs uppercase tracking-widest text-blue-200">NEW FACILITY · 08:30-18:00</p>
+            <p class="text-2xl font-black mt-0.5">实体展厅 · 占地逾 1200 m²</p>
           </div>
         </div>
 
@@ -177,9 +195,9 @@ const homeNews = newsArticles.slice(0, 2);
           <p class="mt-5 text-ink-500 leading-relaxed text-base">
             <strong>{siteConfig.fullName}</strong> 由<strong>{siteConfig.associationTitle}、高级维修技师{siteConfig.founderName}</strong>领衔，现已乔迁至
             <span class="text-brand-blue-900 font-semibold">{siteConfig.addressShort}</span>
-            （中山西与小榄南收费站交界处），占地面积逾 1200 m²。我们深耕上汽大通商用轻客销售与专业售后领域，主力经营
-            <span class="text-brand-blue-900 font-semibold">新途 V80</span> 与
-            <span class="text-brand-blue-900 font-semibold">大拿 V1</span>，同时具备成熟的新能源汽车维修、三电（电池/电机/电控）检修与综合汽车维保实力。
+            （中山西与小榄南收费站交界处），占地面积逾 1200 m²，营业时间 <strong>08:30–18:00</strong>。我们全面经营上汽大通
+            <span class="text-brand-blue-900 font-semibold">大拿、新途、领胜、大家 MPV、星际皮卡</span>
+            全系车型销售，同时具备成熟的新能源汽车维修、三电（电池/电机/电控）检修与柴油综合维保实力。
           </p>
 
           <!-- 三项硬核指标 -->
@@ -189,12 +207,12 @@ const homeNews = newsArticles.slice(0, 2);
               <p class="text-xs sm:text-sm text-ink-500 mt-1">平米新服务基地</p>
             </div>
             <div>
-              <p class="text-2xl sm:text-3xl font-black text-brand-blue-900">油电<span class="text-brand-red-600 text-lg">双修</span></p>
-              <p class="text-xs sm:text-sm text-ink-500 mt-1">柴油精修+三电专席</p>
+              <p class="text-2xl sm:text-3xl font-black text-brand-blue-900">全系<span class="text-brand-red-600 text-lg">5大品系</span></p>
+              <p class="text-xs sm:text-sm text-ink-500 mt-1">轻客/MPV/皮卡齐备</p>
             </div>
             <div>
-              <p class="text-2xl sm:text-3xl font-black text-brand-blue-900">V80<span class="text-brand-red-600 text-lg">/V1</span></p>
-              <p class="text-xs sm:text-sm text-ink-500 mt-1">上汽大通主力车型</p>
+              <p class="text-2xl sm:text-3xl font-black text-brand-blue-900">油电<span class="text-brand-red-600 text-lg">双修</span></p>
+              <p class="text-xs sm:text-sm text-ink-500 mt-1">柴油精修+三电专席</p>
             </div>
           </div>
 
@@ -227,9 +245,9 @@ const homeNews = newsArticles.slice(0, 2);
             <span class="inline-block text-xs font-bold tracking-widest uppercase px-3 py-1 rounded bg-white/15 text-red-300 mb-4">
               VEHICLE SALES
             </span>
-            <h3 class="text-2xl sm:text-3xl font-extrabold">上汽大通整车销售</h3>
+            <h3 class="text-2xl sm:text-3xl font-extrabold">上汽大通全系整车销售</h3>
             <p class="mt-4 text-blue-100/85 text-sm sm:text-base leading-relaxed">
-              主营<strong>新途 V80</strong> 宽体柴油轻客与<strong>大拿 V1</strong> 纯电城配轻客，涵盖短轴/长轴、低顶/高顶及货运/多座商旅布局，为个体商户与物流车队提供精准选型方案。
+              全系覆盖<strong>大拿 V1/超级增程</strong>、<strong>新途 V80/V90</strong>、<strong>NAVECO 领胜 V100</strong>、<strong>大家 9/7 &amp; G50 MPV</strong> 及<strong>星际 X/L &amp; T60 皮卡</strong>，同步执行官方 12 月购车礼遇与置换金融方案。
             </p>
           </div>
           <div class="mt-8 relative z-10">
@@ -284,7 +302,7 @@ const homeNews = newsArticles.slice(0, 2);
           href="/products"
           class="text-sm font-bold text-brand-blue-900 hover:text-brand-red-600 inline-flex items-center gap-1 transition"
         >
-          查看全部 6 项车型与服务 →
+          查看全部 {catalogItems.length} 项全系车型与维保 →
         </a>
       </div>
 

@@ -38,11 +38,11 @@ const advantages = [
       <!-- 图文简介区（复刻原模板关于我们首屏） -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center reveal">
         <div class="lg:col-span-6">
-          <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200">
+          <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 aspect-[4/3] bg-slate-100">
             <img
-              src="/images/workshop-ev-v2.svg"
-              alt="上汽大通中山顺骐新址基地"
-              class="w-full h-auto block"
+              src={siteConfig.storefrontImage}
+              alt="上汽大通中山顺骐新址实景门店"
+              class="w-full h-full object-cover block"
             />
           </div>
         </div>
@@ -57,7 +57,7 @@ const advantages = [
             <strong>{siteConfig.fullName}</strong>（简称“{siteConfig.name}”）现已乔迁至<strong>{siteConfig.addressDetail}</strong>，整体占地面积逾 <strong>{siteConfig.facilityArea}</strong>，配备宽敞明亮的办公接待区、多工位汽车维修车间与新能源三电检修专席。
           </p>
           <p class="text-ink-500 leading-relaxed">
-            依托便利的高速收费站枢纽区位，我们面向中山西区、小榄、沙溪、古镇及周边区域，为个人车主与商用物流车队提供<strong>上汽大通新途 V80 / 大拿 V1 整车销售咨询</strong>、<strong>新能源汽车维修（三电专修）</strong>以及<strong>常规综合保养精修</strong>等一站式服务。
+            依托便利的高速收费站枢纽区位，我们面向中山西区、小榄、沙溪、古镇及周边区域，每日 <strong>{siteConfig.businessHours}</strong> 正常接待，提供<strong>上汽大通全系车型（大拿、新途、领胜、大家 MPV、星际皮卡）整车销售咨询</strong>、<strong>新能源汽车维修（三电专修）</strong>以及<strong>常规综合保养精修</strong>等一站式服务。
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
             <span class="px-3.5 py-1.5 rounded-full bg-brand-blue-50 text-brand-blue-900 text-xs font-bold border border-brand-blue-100">

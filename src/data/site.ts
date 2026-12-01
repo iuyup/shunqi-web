@@ -10,7 +10,7 @@ export const siteConfig = {
   sloganLeft: '诚信铸就品质',
   sloganRight: '质量赢得市场',
   sloganFull: '诚信铸就品质 · 质量赢得市场',
-  positioning: '专注上汽大通车型销售与新能源/燃油汽车专业维保',
+  positioning: '专注上汽大通全系车型销售与新能源/燃油汽车专业维保',
   facilityArea: '1200 m²',
   facilityDesc: '乔迁新址，占地面积逾 1200 m²，配备独立办公接待区、多工位专业维修车间与新能源三电检测专席',
 
@@ -35,12 +35,13 @@ export const siteConfig = {
   servicePhoneHref: '076085229123',
   email: 'zssq4a@163.com',
 
-  // === 可选补充项（后续有需要直接填入即可生效） ===
-  businessHours: '',    // 例如：'周一至周日 08:30 - 18:30'
-  wechatId: '',         // 微信号（可选）
-  wechatQrImage: '',    // 微信二维码图片路径，如 '/images/wechat-qr.png'
-  promoVideoUrl: '',    // 门店宣传视频路径，如 '/videos/shunqi-intro.mp4'
-  icpNumber: '',        // 备案完成后填入，如 '粤ICP备XXXXXXXX号'
+  // === 已补齐营业时间与真实门店物料 ===
+  businessHours: '周一至周日 08:30 - 18:00',
+  storefrontImage: '/images/storefront.jpg',
+  wechatId: '',
+  wechatQrImage: '/images/wechat-qr.png',
+  promoVideoUrl: '',    // 门店宣传视频路径（可后续放入 public/videos/）
+  icpNumber: '',        // 广东管局下号后填入
 
   // === 官方参考信息 ===
   maxusOfficialHotline: '400-081-2011',

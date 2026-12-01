@@ -76,13 +76,14 @@ const currentYear = new Date().getFullYear();
           <div>
             <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
               <span class="w-1.5 h-4 bg-brand-red-600 inline-block"></span>
-              主销车型
+              主销车系
             </h3>
             <ul class="space-y-2 text-sm text-blue-200/80">
-              <li><a href="/products/maxus-v80-city-cargo" class="hover:text-white transition">新途 V80 城配版</a></li>
-              <li><a href="/products/maxus-v80-long-high" class="hover:text-white transition">新途 V80 长轴高顶</a></li>
-              <li><a href="/products/maxus-dana-v1-ev-cargo" class="hover:text-white transition">大拿 V1 纯电货运版</a></li>
-              <li><a href="/products/maxus-dana-v1-multi" class="hover:text-white transition">大拿 V1 多功能版</a></li>
+              <li><a href="/products/maxus-dana-v1-ev" class="hover:text-white transition">27款 大拿 V1 / 增程</a></li>
+              <li><a href="/products/maxus-v80-pro" class="hover:text-white transition">新途 V80 / V90 轻客</a></li>
+              <li><a href="/products/naveco-lingsheng-v100" class="hover:text-white transition">NAVECO 领胜 V100</a></li>
+              <li><a href="/products/maxus-dajia-9" class="hover:text-white transition">大家 9 / 大家 7 / G50</a></li>
+              <li><a href="/products/maxus-xingji-x" class="hover:text-white transition">星际 X / 星际 L / T60</a></li>
             </ul>
           </div>
 
@@ -102,15 +103,16 @@ const currentYear = new Date().getFullYear();
           <div class="col-span-2 sm:col-span-1">
             <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
               <span class="w-1.5 h-4 bg-brand-red-600 inline-block"></span>
-              快捷入口
+              微信扫码咨询
             </h3>
-            <ul class="space-y-2 text-sm text-blue-200/80">
-              {siteConfig.navItems.map((item) => (
-                <li>
-                  <a href={item.href} class="hover:text-white transition">{item.label}</a>
-                </li>
-              ))}
-            </ul>
+            <div class="inline-block rounded-xl bg-white p-2 shadow-lg">
+              <img
+                src={siteConfig.wechatQrImage}
+                alt="上汽大通中山顺骐微信客服二维码"
+                class="w-24 h-24 object-contain"
+              />
+            </div>
+            <p class="text-[11px] text-blue-200/75 mt-2">微信扫一扫 · 询底价 / 约维保</p>
           </div>
         </div>
 

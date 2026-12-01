@@ -11,8 +11,8 @@ interface Props {
 }
 
 const {
-  title = `${siteConfig.name} | 上汽大通新途V80·大拿V1销售与新能源三电维修`,
-  description = `${siteConfig.fullName}位于${siteConfig.addressDetail}，占地面积逾${siteConfig.facilityArea}，专注上汽大通新途V80、大拿V1整车销售及新能源汽车维修、三电检修与综合维保服务。`,
+  title = `${siteConfig.name} | 上汽大通全系车型销售（大拿·新途·领胜·MPV·皮卡）与新能源三电维修`,
+  description = `${siteConfig.fullName}位于${siteConfig.addressDetail}，营业时间${siteConfig.businessHours}，占地面积逾${siteConfig.facilityArea}，专注上汽大通大拿V1/增程、新途V80/V90、领胜V100、大家MPV、星际皮卡全系销售及新能源汽车三电与综合维保服务。`,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -26,6 +26,8 @@ const jsonLd = {
   alternateName: siteConfig.englishName,
   url: siteOrigin,
   logo: `${siteOrigin}/images/shunqi-logo.svg`,
+  image: `${siteOrigin}${siteConfig.storefrontImage}`,
+  openingHours: 'Mo-Su 08:30-18:00',
   description,
   slogan: siteConfig.sloganFull,
   address: {
@@ -61,6 +63,7 @@ const jsonLd = {
     />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${siteOrigin}${siteConfig.storefrontImage}`} />
     <meta property="og:type" content="website" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
